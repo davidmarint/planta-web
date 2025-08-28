@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
+/* 🎨 Variables de color base (modo claro) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: 60 56% 91%;
+  --foreground: 60 10% 20%;
+
+  --card: 60 56% 95%;
+  --card-foreground: 60 10% 20%;
+
+  --popover: 60 56% 95%;
+  --popover-foreground: 60 10% 20%;
+
+  --primary: 120 25% 65%;
+  --primary-foreground: 120 25% 10%;
+
+  --secondary: 60 40% 85%;
+  --secondary-foreground: 60 10% 25%;
+
+  --muted: 60 40% 88%;
+  --muted-foreground: 60 20% 45%;
+
+  --accent: 34 100% 63%;
+  --accent-foreground: 34 100% 10%;
+
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 60 30% 80%;
+  --input: 60 30% 85%;
+  --ring: 34 100% 63%;
+
+  --radius: 0.5rem;
+
+  --chart-1: 120 25% 65%;
+  --chart-2: 34 100% 63%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
+  --chart-5: 27 87% 67%;
+
+  --sidebar-background: 0 0% 98%;
+  --sidebar-foreground: 240 5.3% 26.1%;
+  --sidebar-primary: 240 5.9% 10%;
+  --sidebar-primary-foreground: 0 0% 98%;
+  --sidebar-accent: 240 4.8% 95.9%;
+  --sidebar-accent-foreground: 240 5.9% 10%;
+  --sidebar-border: 220 13% 91%;
+  --sidebar-ring: 217.2 91.2% 59.8%;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* 🌙 Variables para modo oscuro */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 20 10% 10%;
+    --foreground: 60 56% 91%;
+
+    --card: 20 10% 15%;
+    --card-foreground: 60 56% 91%;
+
+    --popover: 20 10% 15%;
+    --popover-foreground: 60 56% 91%;
+
+    --primary: 120 25% 55%;
+    --primary-foreground: 120 25% 95%;
+
+    --secondary: 20 10% 25%;
+    --secondary-foreground: 60 56% 91%;
+
+    --muted: 20 10% 25%;
+    --muted-foreground: 60 30% 70%;
+
+    --accent: 34 100% 58%;
+    --accent-foreground: 34 100% 10%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 20 10% 30%;
+    --input: 20 10% 30%;
+    --ring: 34 100% 58%;
+
+    --chart-1: 120 25% 55%;
+    --chart-2: 34 100% 58%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
 
+/* 🎨 Mapeo de variables a Tailwind */
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --radius: var(--radius);
+
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono, monospace);
+}
+
+/* 👌 Body base */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
